@@ -57,6 +57,7 @@ export const PORTFOLIO_PROFILE = {
   university: 'Pokhara University · NEC',
   email: 'piyushdev773@gmail.com',
   githubUrl: 'https://github.com/piyush3393',
+  formAccessKey: 'REMOVED_EXPOSED_FORM_KEY',
   tagline: 'Building, learning and engineering the future.',
   portraitUrl,
   heroHeadline: 'Engineering ideas into intelligent digital experiences.',
