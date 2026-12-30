@@ -342,7 +342,9 @@ export default function App() {
 
               <div className="hidden sm:flex flex-wrap items-center gap-6 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant max-w-md">
                 <a
-                  href="#contact"
+                  href={PORTFOLIO_PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-150 whitespace-nowrap"
                 >
                   <Code2 className="w-4 h-4" aria-hidden="true" />
