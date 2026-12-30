@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@theme {
+  --color-accent: #f59e0b;
+  --color-success: #10b981;
+  --color-on-success: #042f1e;
+
+  --color-light-primary: #855300;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #f59e0b;
+  --color-light-on-primary-container: #613b00;
+  --color-light-secondary: #7d5725;
+  --color-light-on-secondary: #ffffff;
+  --color-light-tertiary: #00658b;
+  --color-light-background: #f9f9ff;
+  --color-light-on-background: #191c22;
+  --color-light-surface: #f9f9ff;
+  --color-light-surface-dim: #d8d9e2;
+  --color-light-surface-bright: #f9f9ff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f3fc;
+  --color-light-surface-container: #ecedf6;
+  --color-light-surface-container-high: #e6e8f1;
+  --color-light-surface-container-highest: #e1e2eb;
+  --color-light-on-surface: #191c22;
+  --color-light-surface-variant: #f5dfc8;
+  --color-light-on-surface-variant: #534434;
+  --color-light-outline: #867461;
+  --color-light-outline-variant: #d8c3ad;
+
+  --color-dark-primary: #ffc174;
+  --color-dark-on-primary: #472a00;
+  --color-dark-primary-container: #f59e0b;
+  --color-dark-on-primary-container: #613b00;
+  --color-dark-secondary: #f0bd82;
+  --color-dark-on-secondary: #472a00;
+  --color-dark-tertiary: #8fd5ff;
+  --color-dark-background: #10131a;
+  --color-dark-on-background: #e1e2eb;
+  --color-dark-surface: #10131a;
+  --color-dark-surface-dim: #10131a;
+  --color-dark-surface-bright: #363940;
+  --color-dark-surface-container-lowest: #0b0e14;
+  --color-dark-surface-container-low: #191c22;
+  --color-dark-surface-container: #1d2026;
+  --color-dark-surface-container-high: #272a31;
+  --color-dark-surface-container-highest: #32353c;
+  --color-dark-on-surface: #e1e2eb;
+  --color-dark-surface-variant: #534434;
+  --color-dark-on-surface-variant: #d8c3ad;
+  --color-dark-outline: #a08e7a;
+  --color-dark-outline-variant: #534434;
+
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-state: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer utilities {
+  .bg-grid-subtle {
+    background-image: radial-gradient(circle, rgba(245, 158, 11, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  main {
+    display: none !important;
+  }
+  #resume-print-sheet {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    color: #191c22 !important;
+    display: block !important;
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
