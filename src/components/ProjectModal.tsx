@@ -81,7 +81,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
           <div className="p-4 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
             <h4 className="font-title text-sm font-semibold text-light-on-surface dark:text-dark-on-surface mb-1.5">
-              Proposed Architecture
+              System Architecture
             </h4>
             <p className="font-body text-xs sm:text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
               {project.proposedArchitecture}
@@ -91,7 +91,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div className="flex flex-col gap-2.5">
           <h4 className="font-title text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
-            Planned Capabilities
+            Key Features &amp; Engineering
           </h4>
           <ul className="flex flex-col gap-2">
             {project.capabilities.map((capability) => (

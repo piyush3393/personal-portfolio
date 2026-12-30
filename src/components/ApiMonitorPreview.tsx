@@ -1,4 +1,4 @@
-import { Activity, Bell, Database, Sparkles } from 'lucide-react';
+import { Activity, Bell, Database } from 'lucide-react';
 import { useState } from 'react';
 
 type EndpointKey = 'auth' | 'billing' | 'search';
@@ -77,7 +77,7 @@ export function ApiMonitorPreview() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#272a31] pb-3">
         <div className="flex items-center gap-2 font-mono text-[11px] text-[#d8c3ad]">
           <Activity className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
-          <span>Conceptual Interface · Proposed Architecture</span>
+          <span>API Monitor · System Preview</span>
         </div>
 
         <div
@@ -190,10 +190,10 @@ export function ApiMonitorPreview() {
           </div>
 
           <div className="flex-1 bg-[#191c22] border border-[#272a31] rounded-lg p-3 flex items-start gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#ffc174] shrink-0 mt-0.5" aria-hidden="true" />
+            <Bell className="w-4 h-4 text-[#ffc174] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="min-w-0">
               <div className="font-mono text-[11px] font-medium text-[#e1e2eb]">
-                LLM Triage Note
+                Endpoint Insight
               </div>
               <div className="text-[11px] text-[#a08e7a] leading-snug mt-0.5 line-clamp-2">
                 {active.note}
@@ -206,7 +206,7 @@ export function ApiMonitorPreview() {
       {/* Subtle caption row */}
       <div className="flex items-center justify-between font-mono text-[10px] text-[#a08e7a] pt-1">
         <span>Sample data shown for architectural illustration</span>
-        <span>Python · Django REST · PostgreSQL</span>
+        <span>Node.js · RabbitMQ · MongoDB · PostgreSQL</span>
       </div>
     </div>
   );

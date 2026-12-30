@@ -121,21 +121,21 @@ export const EDUCATION_ENTRIES: EducationEntry[] = [
     status: 'Ongoing · Dates & GPA pending confirmation',
     active: true,
     description:
-      'Core focus on Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Computer Networks, and Software Engineering.',
+      '',
   },
   {
     id: 'high-school',
-    degree: 'Higher Secondary (+2) & SEE',
-    institution: 'Institution names, completion dates, and academic records to be confirmed.',
-    status: 'Pending Details',
+    degree: 'Higher Secondary (+2)',
+    institution: 'Shikshadeep Higher Secondary School, completed in 2024, and got grade 3.22.',
+    status: 'Completed',
     active: false,
     description: '',
   },
   {
-    id: 'high-school',
-    degree: 'Higher Secondary (+2) & SEE',
-    institution: 'Institution names, completion dates, and academic records to be confirmed.',
-    status: 'Pending Details',
+    id: 'School',
+    degree: 'High School (10th Grade) & SEE',
+    institution: 'Shikshadeep Higher Secondary School, completed in 2022, and got grade 3.50.',
+    status: 'completed',
     active: false,
     description: '',
   },
@@ -192,43 +192,53 @@ export const FEATURED_PROJECT: ProjectDetail = {
   id: 'api-monitoring',
   title:
     'Design and Development of an Intelligent API Monitoring and Incident Management System',
-  shortTitle: 'Intelligent API Monitoring & Incident Management System',
-  kicker: 'Academic Project · Proposed / In Development',
+  shortTitle: 'API Monitor & Incident Insights',
+  kicker: 'Academic Project · Local Deployment',
   status: 'Ongoing',
   visible: true,
   demoUrl: '',
-  domain: 'Observability & AI',
+  domain: 'API Observability',
   summary:
-    'Focused on real-time API health monitoring, response-time telemetry, automated incident detection, alert routing, and intelligent root-cause insights.',
-  stack: ['Python', 'Django / REST', 'PostgreSQL', 'LLM Insights'],
-  categories: ['academic', 'ai', 'saas'],
-  releaseNote: 'Live demo coming soon',
+    'A real-time dashboard that presents API traffic, failures and response latency through linked charts and endpoint rankings.',
+  stack: [
+    'React',
+    'Node.js',
+    'Express',
+    'RabbitMQ',
+    'MongoDB',
+    'PostgreSQL',
+    'Docker Compose',
+  ],
+  categories: ['academic', 'saas'],
+  releaseNote: 'Running locally',
   overview:
-    'Designed to monitor RESTful endpoints, measure latency percentiles, detect anomalous downtime, and surface AI-assisted incident triage notes.',
+    'API Monitor gives developers a clear view of API health. It records request events, combines them into hourly traffic, error and latency totals, and refreshes the dashboard every five seconds so failures and slow endpoints can be identified quickly.',
   problemStatement:
-    'Distributed services fail silently without continuous synthetic checks and correlated alert pipelines.',
+    'APIs often slow down or fail without immediate visibility, leaving developers to discover problems only after users report them.',
   proposedArchitecture:
-    'Scheduled Python workers, PostgreSQL time-series logs, Django REST dashboard, and LLM incident summaries.',
+    'The monitored application sends request details through an API-key-protected ingest endpoint. Express validates and publishes events to RabbitMQ, where a worker stores raw events in MongoDB and hourly aggregates in PostgreSQL for the React analytics dashboard.',
   capabilities: [
-    'Periodic HTTP synthetic probes with configurable timeout and retry thresholds',
-    'Latency percentile tracking (p50 / p95 / p99) stored in indexed PostgreSQL tables',
-    'Rule-based and anomaly-driven incident lifecycle management with alert routing',
-    'Structured LLM triage summaries correlating error bursts with recent endpoint changes',
+    'Health banner showing whether APIs are healthy or requests are failing',
+    'Linked 24-hour traffic, error and latency charts for easy hour-by-hour comparison',
+    'Endpoint rankings for the busiest, slowest and most error-prone services',
+    'Near real-time dashboard updates every five seconds',
+    'Asynchronous ingestion with a retry once and dead-letter queue failure strategy',
+    'Deduplicated delivery handling so redelivered messages are not counted twice',
   ],
   milestones: [
     {
-      phase: 'Phase 01',
-      label: 'System specification, schema design, and probe worker prototype',
+      phase: 'Current',
+      label: 'Local dashboard with React, Node.js, RabbitMQ, MongoDB and PostgreSQL',
       state: 'Current',
     },
     {
-      phase: 'Phase 02',
-      label: 'Django REST API, alert routing rules, and incident timeline UI',
+      phase: 'Next',
+      label: 'Add user login and separate API keys for individual clients',
       state: 'Planned',
     },
     {
-      phase: 'Phase 03',
-      label: 'LLM root-cause triage assistant and deployment documentation',
+      phase: 'Next',
+      label: 'Add configurable alerts and a production deployment workflow',
       state: 'Planned',
     },
   ],
@@ -268,10 +278,10 @@ export function buildResumePlainText(): string {
     '',
     'ACADEMIC PROJECT',
     '- Design and Development of an Intelligent API Monitoring and Incident Management System',
-    '  Status: Proposed / In Development',
-    '  Focus: Synthetic API health checks, response-time telemetry, automated incident',
-    '  detection, alert routing, and AI-assisted root-cause triage.',
-    '  Stack: Python, Django / REST, PostgreSQL, LLM Insights',
+    '  Status: Local deployment',
+    '  Focus: Real-time API traffic, failure and latency monitoring, hourly',
+    '  analytics, endpoint ranking, asynchronous event processing and deduplication.',
+    '  Stack: React, Node.js, Express, Zod, RabbitMQ, MongoDB, PostgreSQL, Docker Compose',
     '',
     'EXPERIENCE',
     '- Seeking Software Engineering Internships (Early Career)',
@@ -312,7 +322,7 @@ export function buildResumeHtmlDocument(): string {
   </ul>
   <h2>Academic Project</h2>
   <p><strong>Design and Development of an Intelligent API Monitoring and Incident Management System</strong> (Proposed / In Development)</p>
-  <p>Synthetic API health monitoring, latency percentile tracking, automated incident detection, alert routing, and AI-assisted root-cause triage using Python, Django REST, PostgreSQL, and LLM insights.</p>
+  <p>Real-time API monitoring dashboard for traffic, failures and latency using React, Node.js, Express, Zod, RabbitMQ, MongoDB, PostgreSQL and Docker Compose. Includes retry and dead-letter handling, deduplicated events and 24-hour analytics.</p>
   <h2>Experience</h2>
   <p>Seeking Software Engineering Internships &middot; Focused on academic systems and independent software development.</p>
 </body>
