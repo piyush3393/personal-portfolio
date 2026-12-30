@@ -205,6 +205,7 @@ export default function App() {
   };
 
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const errors: FormErrors = {};
 
     if (!form.name.trim()) {
@@ -238,6 +239,9 @@ export default function App() {
 
     setSubmittedDraft(draft);
     setSubmitStatus('success');
+
+    const formElement = event.currentTarget;
+    window.setTimeout(() => formElement.submit(), 0);
   };
 
   return (
@@ -860,7 +864,7 @@ export default function App() {
               noValidate
               action="https://formsubmit.co/piyushdev773@gmail.com"
               method="POST"
-              target="_blank"
+              target="portfolio-form-result"
               className="lg:col-span-7 p-6 lg:p-8 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5"
             >
               <input
@@ -993,6 +997,12 @@ export default function App() {
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
+              <iframe
+                name="portfolio-form-result"
+                title="Contact form submission result"
+                className="hidden"
+                aria-hidden="true"
+              />
             </form>
           </div>
         </section>
