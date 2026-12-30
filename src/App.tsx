@@ -120,7 +120,7 @@ export default function App() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [submittedDraft, setSubmittedDraft] = useState<FormState | null>(null);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success'>('idle');
 
   // Sync theme changes to documentElement and localStorage
   const toggleTheme = () => {
@@ -204,7 +204,7 @@ export default function App() {
     window.setTimeout(() => setCopiedEmail(false), 1800);
   };
 
-  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const errors: FormErrors = {};
 
@@ -236,38 +236,18 @@ export default function App() {
       message: form.message.trim(),
     };
 
-    setSubmitStatus('sending');
-    setSubmittedDraft(null);
-
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: PORTFOLIO_PROFILE.formAccessKey,
-          name: draft.name,
-          email: draft.email,
-          subject: draft.subject,
-          message: draft.message,
-          from_name: PORTFOLIO_PROFILE.name,
-        }),
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Unable to send message.');
-      }
-
-      setSubmittedDraft(draft);
-      setSubmitStatus('success');
-      setForm(INITIAL_FORM);
-    } catch {
-      setSubmitStatus('error');
-    }
+    setSubmittedDraft(draft);
+    setSubmitStatus('success');
+    setForm(INITIAL_FORM);
   };
+
+  const mailtoHref = submittedDraft
+    ? `mailto:${PORTFOLIO_PROFILE.email}?subject=${encodeURIComponent(
+        submittedDraft.subject
+      )}&body=${encodeURIComponent(
+        `From: ${submittedDraft.name} (${submittedDraft.email})\n\n${submittedDraft.message}`
+      )}`
+    : `mailto:${PORTFOLIO_PROFILE.email}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-200">
@@ -889,8 +869,6 @@ export default function App() {
               noValidate
               className="lg:col-span-7 p-6 lg:p-8 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5"
             >
-              <input type="hidden" name="access_key" value={PORTFOLIO_PROFILE.formAccessKey} />
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface">
@@ -996,30 +974,23 @@ export default function App() {
                 >
                   <p className="font-body text-xs sm:text-sm text-light-on-surface dark:text-dark-on-surface">
                     Thank you, <strong>{submittedDraft.name}</strong>. Your
-                    message was sent successfully.
+                    message is ready to send.
                   </p>
-                </div>
-              )}
-
-              {submitStatus === 'error' && (
-                <div
-                  role="alert"
-                  className="p-4 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"
-                >
-                  <p className="font-body text-xs sm:text-sm text-light-on-surface dark:text-dark-on-surface">
-                    Unable to send your message. Please try again or email{' '}
-                    {PORTFOLIO_PROFILE.email}.
-                  </p>
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap"
+                  >
+                    Open Email App
+                  </a>
                 </div>
               )}
 
               <div className="flex items-center justify-end gap-4 pt-1">
                 <button
                   type="submit"
-                  disabled={submitStatus === 'sending'}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-sm font-medium transition-opacity duration-150 hover:opacity-90 cursor-pointer whitespace-nowrap"
                 >
-                  <span>{submitStatus === 'sending' ? 'Sending...' : 'Send Message'}</span>
+                  <span>Prepare Message</span>
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
