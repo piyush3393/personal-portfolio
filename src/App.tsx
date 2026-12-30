@@ -120,9 +120,7 @@ export default function App() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [submittedDraft, setSubmittedDraft] = useState<FormState | null>(null);
-  const [submitStatus, setSubmitStatus] = useState<
-    'idle' | 'sending' | 'success' | 'error'
-  >('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success'>('idle');
 
   // Sync theme changes to documentElement and localStorage
   const toggleTheme = () => {
@@ -206,8 +204,7 @@ export default function App() {
     window.setTimeout(() => setCopiedEmail(false), 1800);
   };
 
-  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     const errors: FormErrors = {};
 
     if (!form.name.trim()) {
@@ -226,6 +223,7 @@ export default function App() {
 
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) {
+      event.preventDefault();
       setSubmittedDraft(null);
       setSubmitStatus('idle');
       return;
@@ -239,41 +237,7 @@ export default function App() {
     };
 
     setSubmittedDraft(draft);
-    setSubmitStatus('sending');
-
-    try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-      if (!accessKey) {
-        throw new Error('Form access key is not configured.');
-      }
-
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: draft.name,
-          email: draft.email,
-          subject: draft.subject,
-          message: draft.message,
-          from_name: PORTFOLIO_PROFILE.name,
-          botcheck: '',
-        }),
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Unable to send message.');
-      }
-
-      setSubmitStatus('success');
-      setForm(INITIAL_FORM);
-    } catch {
-      setSubmitStatus('error');
-    }
+    setSubmitStatus('success');
   };
 
   return (
@@ -894,16 +858,21 @@ export default function App() {
             <form
               onSubmit={handleFormSubmit}
               noValidate
+              action="https://formsubmit.co/piyushdev773@gmail.com"
+              method="POST"
+              target="_blank"
               className="lg:col-span-7 p-6 lg:p-8 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5"
             >
               <input
                 type="checkbox"
-                name="botcheck"
+                name="_honey"
                 className="hidden"
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"
               />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <label className="flex flex-col gap-2">
@@ -936,7 +905,7 @@ export default function App() {
                   </span>
                   <input
                     type="email"
-                    name="email"
+                    name="_replyto"
                     value={form.email}
                     onChange={(e) => {
                       setForm((prev) => ({ ...prev, email: e.target.value }));
@@ -961,7 +930,7 @@ export default function App() {
                 </span>
                 <input
                   type="text"
-                  name="subject"
+                  name="_subject"
                   value={form.subject}
                   onChange={(e) => {
                     setForm((prev) => ({ ...prev, subject: e.target.value }));
@@ -1015,22 +984,12 @@ export default function App() {
                 </div>
               )}
 
-              {submitStatus === 'error' && (
-                <div role="alert" className="p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
-                  <p className="font-body text-xs sm:text-sm text-light-on-surface dark:text-dark-on-surface">
-                    Unable to send your message. Please try again or email{' '}
-                    {PORTFOLIO_PROFILE.email}.
-                  </p>
-                </div>
-              )}
-
               <div className="flex items-center justify-end gap-4 pt-1">
                 <button
                   type="submit"
-                  disabled={submitStatus === 'sending'}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-sm font-medium transition-opacity duration-150 hover:opacity-90 cursor-pointer whitespace-nowrap"
                 >
-                  <span>{submitStatus === 'sending' ? 'Sending...' : 'Send Message'}</span>
+                  <span>Send Message</span>
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
